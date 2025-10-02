@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OncoGuard — Inteligência que protege vidas</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Palette & base ===== */
+    :root{
+      --rose-deep: #BF0A5E;   /* primary deep */
+      --rose-vibrant: #D91EA7;/* primary */
+      --rose-accent: #F22998; /* accent */
+      --rose-soft: #F2A2D6;   /* soft */
+      --neutral: #F2F2F2;
+      --dark: #1a0212;
+      --text-dark: #222;
+      --text-light: #f7f7f7;
+      --header-h: 72px;
+      --ff-head: "Poppins", sans-serif;
+      --ff-text: "Inter", sans-serif;
+      --container: 1180px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:var(--ff-text);
+      color:var(--text-dark);
+      background: linear-gradient(180deg, #ffffff 0%, #fffafc 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-top:var(--header-h);
+      line-height:1.5;
+    }
+
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    /* ===== Header ===== */
+    header.main-header{
+      position:fixed;top:0;left:0;width:100%;height:var(--header-h);
+      background:rgba(255,255,255,0.98);
+      display:flex;align-items:center;box-shadow:0 6px 16px rgba(10,10,10,0.06);
+      z-index:1200;
+    }
+    .navbar{
+      width:100%;max-width:var(--container);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;
+    }
+    .nav-left{display:flex;align-items:center;gap:14px}
+    .logo{height:52px}
+    .brandline{font-family:var(--ff-head);font-weight:700;color:var(--rose-deep);letter-spacing:0.2px}
+    nav .nav-menu{display:flex;gap:18px;list-style:none;align-items:center}
+    .nav-link{font-family:var(--ff-head);font-weight:600;font-size:0.95rem;text-decoration:none;color:var(--text-dark);padding:8px 6px;border-radius:6px;transition:all .18s}
+    .nav-link:hover{color:var(--rose-vibrant);transform:translateY(-2px)}
+    .cta-small{background:var(--rose-vibrant);color:white;padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:0 6px 18px rgba(217,30,167,0.12)}
+    /* responsive collapse simple */
+    @media(max-width:880px){
+      .nav-menu{gap:10px}
+      .brandline{display:none}
+    }
+
+    /* ===== Container helpers ===== */
+    .container{max-width:var(--container);margin:0 auto;padding:40px 20px}
+    section{padding:36px 0}
+
+    /* ===== Hero ===== */
+    .hero{
+      min-height:calc(100vh - var(--header-h));
+      display:flex;align-items:center;background:
+        linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+        url('https://i.imgur.com/GkCjx7i.png') center/cover no-repeat;
+    }
+    .hero-inner{display:flex;gap:36px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .hero-left{flex:1;min-width:320px}
+    .hero-title{font-family:var(--ff-head);font-size:2.3rem;color:var(--dark);margin-bottom:12px}
+    .hero-sub{font-size:1.05rem;color:#444;max-width:650px;margin-bottom:18px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn-primary{background:var(--rose-vibrant);color:white;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 14px 36px rgba(217,30,167,0.12)}
+    .btn-outline{border:1px solid rgba(26,2,18,0.06);background:transparent;padding:10px 18px;border-radius:10px}
+    .hero-right{flex:0 0 360px;min-width:260px;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(26,2,18,0.06);background:linear-gradient(180deg,#fff,#fffafc);padding:16px}
+    .card-mascot{display:flex;gap:12px;align-items:center}
+    .card-mascot img{width:88px;height:88px;border-radius:12px;object-fit:cover}
+    .mascot-info h4{font-family:var(--ff-head);margin-bottom:4px}
+    .mascot-info p{font-size:.95rem;color:#555}
+
+    /* ===== Section titles ===== */
+    .section-title{font-family:var(--ff-head);font-size:1.4rem;color:var(--rose-deep);margin-bottom:10px}
+    .lead{font-size:1rem;color:#333;max-width:900px}
+
+    /* ===== Cards / features ===== */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .card{background:white;border-radius:12px;padding:18px;box-shadow:0 10px 30px rgba(10,10,10,0.04);min-height:120px}
+    .card h3{font-family:var(--ff-head);font-size:1.05rem;margin-bottom:8px;color:var(--rose-vibrant)}
+    .card p{font-size:0.95rem;color:#444}
+    @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:660px){.grid{grid-template-columns:1fr}}
+
+    /* ===== Charts (simple bars) ===== */
+    .charts{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;margin-top:14px}
+    .chart-card{flex:1;min-width:260px;background:linear-gradient(180deg,#fff,#fff);padding:16px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.04)}
+    .bars-vertical{display:flex;align-items:end;height:160px;gap:8px;justify-content:center}
+    .bar{width:40px;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center;color:white;font-weight:700;padding-bottom:6px}
+    .bar.global{background:var(--rose-vibrant)}
+    .bar.brazil{background:var(--rose-soft);color:var(--dark)}
+    .legend{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:.9rem}
+    .legend .key{display:flex;gap:8px;align-items:center}
+
+    /* horizontal bars */
+    .hbar{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--rose-soft),var(--rose-vibrant));position:relative}
+    .hbar .label{position:absolute;right:10px;top:-6px;font-weight:700;color:#fff;font-size:0.8rem}
+
+    /* ===== Flow / comparison ===== */
+    .flow{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+    .flow .box{flex:1;background:linear-gradient(180deg,#fff,#fffafc);padding:16px;border-radius:12px;border:1px solid rgba(26,2,18,0.04)}
+    .flow .box.highlight{background:linear-gradient(180deg,var(--rose-vibrant),#d77fb5);color:white;border:none;transform:scale(1.02)}
+    .flow ul{margin-top:8px;list-style:none;padding-left:0}
+
+    /* ===== Roadmap / timeline ===== */
+    .timeline{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .timeline .step{display:flex;gap:12px;align-items:flex-start}
+    .timeline .dot{min-width:40px;height:40px;border-radius:50%;background:var(--rose-deep);color:white;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .timeline .desc{background:#fff;padding:12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.04);flex:1}
+
+    /* ===== Data sources / pie-like ===== */
+    .data-sources{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+    .pie{width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--rose-vibrant) 0 40%, var(--rose-deep) 40% 70%, var(--rose-soft) 70% 90%, #e9e9e9 90% 100%);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:700}
+
+    /* ===== Team / contact ===== */
+    .team{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+    .member{background:white;border-radius:10px;padding:12px;min-width:180px;box-shadow:0 8px 22px rgba(0,0,0,0.04);display:flex;align-items:center;gap:12px}
+    .member img{width:62px;height:62px;border-radius:10px;object-fit:cover}
+    .contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .contact .box{background:linear-gradient(180deg,#fff,#fffafc);padding:14px;border-radius:12px;flex:1;min-width:220px}
+
+    /* ===== Footer ===== */
+    footer{margin-top:28px;padding:30px 0;background:linear-gradient(180deg,var(--dark),#14010b);color:var(--text-light)}
+    footer .foot-inner{max-width:var(--container);margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+    footer .credits{font-size:.9rem;color:rgba(255,255,255,0.9)}
+
+    /* ===== Animations (safe fallback) ===== */
+    .animate {opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s ease-out}
+    .animate.visible{opacity:1;transform:none}
+
+    /* small screens */
+    @media(max-width:980px){
+      .hero-inner{flex-direction:column;align-items:flex-start}
+      .hero-right{order:-1;width:100%}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header" role="banner">
+    <div class="navbar" role="navigation" aria-label="Principal">
+      <div class="nav-left">
+        <a href="#inicio" title="OncoGuard"><img src="Logo-OncoGuard.png" alt="Logo OncoGuard" class="logo"></a>
+        <div class="brandline">OncoGuard</div>
+      </div>
+
+      <nav>
+        <ul class="nav-menu" role="menubar">
+          <li><a class="nav-link" href="#problema">O Desafio</a></li>
+          <li><a class="nav-link" href="#solucao">Nossa Solução</a></li>
+          <li><a class="nav-link" href="#ia">Como a IA Ajuda</a></li>
+          <li><a class="nav-link" href="#roadmap">Roadmap</a></li>
+          <li><a class="nav-link cta-small" href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+ 
+  <main>
+  <section id="inicio" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-left animate">
+        <h1 class="hero-title">Inteligência que protege vidas</h1>
+       <p class="hero-sub">
+  <strong>OncoGuard usa IA para acelerar a detecção precoce do câncer de mama — apoiando médicos com uma segunda opinião que prioriza casos de risco.</strong>
+</p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#solucao">Ver como funciona</a>
+          <a class="btn-outline" href="#roadmap">Roadmap & MVP</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.hero {
+  background: linear-gradient(135deg, #D6336C, #A60E4A); /* degradê rosa escuro */
+  color: #fff; /* texto branco para contraste */
+  padding: 100px 0;
+  display: flex;
+  align-items: center;
+}
+
+.hero .hero-title {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero .hero-sub {
+  font-size: 1.25rem;
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.hero-actions a {
+  margin-right: 15px;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background-color: #FF3399;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #CC0077;
+}
+
+.btn-outline {
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.btn-outline:hover {
+  background-color: rgba(255,255,255,0.2);
+}
+</style>
+
+
+
+          <div style="margin-top:18px" class="animate">
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <div style="background:var(--neutral);padding:10px;border-radius:10px;min-width:140px">
+                <strong style="display:block">MVP</strong>
+                <small>Classificação inicial de mamografias</small>
+              </div>
+              <div style="background:var(--rose-soft);padding:10px;border-radius:10px;min-width:140px">
+                <strong style="display:block">Hospitais</strong>
+                <small>Parcerias e dados anonimizados</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-right animate">
+          <div class="card-mascot">
+            <img src="logo_alicia.jpg" alt="Mascote Alicia">
+            <div class="mascot-info">
+              <h4>Alicia — nossa assistente</h4>
+              <p>IA treinada para identificar padrões sutis em exames, atuando como segunda opinião e priorizando pacientes com risco maior.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;background:linear-gradient(180deg,#fff,#fffafc);padding:12px;border-radius:10px">
+            <strong>Paleta</strong>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <div style="width:34px;height:34px;background:var(--rose-deep);border-radius:6px"></div>
+              <div style="width:34px;height:34px;background:var(--rose-vibrant);border-radius:6px"></div>
+              <div style="width:34px;height:34px;background:var(--rose-accent);border-radius:6px"></div>
+              <div style="width:34px;height:34px;background:var(--rose-soft);border-radius:6px"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Problema / Dados -->
+    <section id="problema" class="container animate">
+  <div class="section-title">O Desafio</div>
+  <h2 class="lead">Câncer de mama: alta letalidade e necessidade de diagnóstico ágil</h2>
+  <p style="margin-top:10px;color:#444">
+    Segundo o INCA e levantamentos recentes, o câncer de mama é um dos mais letais entre mulheres — a detecção precoce aumenta muito as chances de cura. OncoGuard nasce para reduzir atrasos e priorizar casos críticos.
+  </p>
+
+  <div class="charts" style="margin-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap;">
+    <div class="chart-card" style="flex:1; min-width:220px; margin-right:20px;">
+      <h4 style="margin-bottom:16px; text-align:center;">Incidência / Mortalidade (2022)</h4>
+
+      <div class="bars-vertical" aria-hidden="true" style="display:flex; justify-content:space-around; align-items:flex-end; height:180px;">
+        <!-- Global casos -->
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div style="height:160px; display:flex; align-items:flex-end;">
+            <div class="bar global" style="height:100%; width:30px; background:#D6336C; border-radius:6px; display:flex; align-items:flex-end; justify-content:center; color:#fff; font-size:.75rem;">
+              2M
+            </div>
+          </div>
+          <div style="font-size:.85rem; margin-top:8px;">Global (casos)</div>
+        </div>
+
+        <!-- Brasil casos -->
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div style="height:160px; display:flex; align-items:flex-end;">
+            <div class="bar brazil" style="height:3.7%; width:30px; background:#FF99CC; border-radius:6px; display:flex; align-items:flex-end; justify-content:center; color:#000; font-size:.75rem;">
+              73k
+            </div>
+          </div>
+          <div style="font-size:.85rem; margin-top:8px;">Brasil (casos)</div>
+        </div>
+
+        <!-- Global mortalidade -->
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div style="height:160px; display:flex; align-items:flex-end;">
+            <div class="bar global" style="height:33.3%; width:30px; background:#D6336C; border-radius:6px; display:flex; align-items:flex-end; justify-content:center; color:#fff; font-size:.75rem;">
+              666k
+            </div>
+          </div>
+          <div style="font-size:.85rem; margin-top:8px;">Global (mort.)</div>
+        </div>
+
+        <!-- Brasil mortalidade -->
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div style="height:160px; display:flex; align-items:flex-end;">
+            <div class="bar brazil" style="height:1.1%; width:30px; background:#FF99CC; border-radius:6px; display:flex; align-items:flex-end; justify-content:center; color:#000; font-size:.75rem;">
+              22k
+            </div>
+          </div>
+          <div style="font-size:.85rem; margin-top:8px;">Brasil (mort.)</div>
+        </div>
+      </div>
+
+      <div class="legend" style="margin-top:10px; display:flex; justify-content:center; gap:15px;">
+        <div class="key" style="display:flex; align-items:center; gap:5px;">
+          <div style="width:12px; height:12px; background:#D6336C; border-radius:4px;"></div>Global
+        </div>
+        <div class="key" style="display:flex; align-items:center; gap:5px;">
+          <div style="width:12px; height:12px; background:#FF99CC; border-radius:4px;"></div>Brasil
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+        <div class="chart-card">
+          <h3 style="margin-bottom:8px">Tumores mais comuns (estimativa 2023-25)</h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;gap:12px;align-items:center"><div style="width:90px;font-weight:700">Pele</div><div style="flex:1"><div class="hbar" style="width:100%"><span class="label">118k</span></div></div></div>
+            <div style="display:flex;gap:12px;align-items:center"><div style="width:90px;font-weight:700">Mama</div><div style="flex:1"><div class="hbar" style="width:62%"><span class="label">74k</span></div></div></div>
+            <div style="display:flex;gap:12px;align-items:center"><div style="width:90px;font-weight:700">Cólon</div><div style="flex:1"><div class="hbar" style="width:20%"><span class="label">24k</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="solucao" class="container animate">
+      <div class="section-title">Nossa Solução</div>
+      <h2 class="lead">Fluxo de trabalho otimizado com IA</h2>
+
+      <div class="flow">
+        <div class="box">
+          <h3 style="color:var(--rose-deep)">Fluxo atual (sem IA)</h3>
+          <ul>
+            <li>Mamografia realizada.</li>
+            <li>Análise manual pelo radiologista.</li>
+            <li>Risco de atrasos e erros.</li>
+          </ul>
+        </div>
+        <div class="box highlight">
+          <h3 style="margin-bottom:8px">Fluxo com OncoGuard</h3>
+          <ul>
+            <li>IA pré-analisa e marca áreas suspeitas.</li>
+            <li>Radiologista confirma ou investiga com apoio.</li>
+            <li>Prioriza casos por nível de risco — mais rápido e seguro.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="grid">
+        <div class="card">
+          <h3>Detecção Aprimorada</h3>
+          <p>Identifica micro-padrões (microcalcificações) e reduz falsos negativos/positivos.</p>
+        </div>
+        <div class="card">
+          <h3>Classificação por Risco</h3>
+          <p>Triagem automática para priorizar exames urgentes.</p>
+        </div>
+        <div class="card">
+          <h3>Privacidade & LGPD</h3>
+          <p>Dados anonimizados e criptografia para proteger pacientes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como a IA ajuda -->
+    <section id="ia" class="container animate">
+      <div class="section-title">Como a IA ajuda</div>
+      <h2 class="lead">A IA é uma assistente que potencializa a prática clínica</h2>
+
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+        <div style="flex:1;min-width:260px" class="card">
+          <h3>Segunda Opinião</h3>
+          <p>Serve como apoio ao médico, reduzindo interpretações divergentes.</p>
+        </div>
+        <div style="flex:1;min-width:260px" class="card">
+          <h3>Personalização</h3>
+          <p>Perfis de risco individualizados para planos de prevenção.</p>
+        </div>
+        <div style="flex:1;min-width:260px" class="card">
+          <h3>Escalabilidade</h3>
+          <p>Permite triagem em larga escala em regiões com poucos especialistas.</p>
+        </div>
+     <div style="margin-top:16px" class="data-sources" style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center;">
+  <!-- Card de Fontes de Dados -->
+  <div style="flex:1; min-width:260px; background:#fff; padding:16px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+    <h3>Fontes de dados</h3>
+    <ul style="margin-top:8px; padding-left:20px; color:#333">
+      <li>Base pública (40%)</li>
+      <li>Parcerias hospitalares (30%)</li>
+      <li>Plataformas (Kaggle) (20%)</li>
+      <li>Dados sintéticos (10%)</li>
+    </ul>
+  </div>
+
+  <!-- Gráfico de Pizza -->
+  <div style="min-width:260px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+    <div class="pie-chart" style="position:relative; width:180px; height:180px; border-radius:50%; background: conic-gradient(
+      #D6336C 0% 40%,      /* Base pública */
+      #FF99CC 40% 70%,     /* Parcerias hospitalares */
+      #FFB6C1 70% 90%,     /* Plataformas Kaggle */
+      #FFC0CB 90% 100%     /* Dados sintéticos */
+    ); display:flex; align-items:center; justify-content:center;">
+      <div style="position:absolute; width:90px; height:90px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; color:#333;">
+        100%
+      </div>
+    </div>
+    <small style="margin-top:12px; color:#666; text-align:center;">Distribuição exemplar de origem dos dados</small>
+  </div>
+</div>
+
+
+    <!-- Roadmap / MVP -->
+    <section id="roadmap" class="container animate">
+      <div class="section-title">Roadmap & MVP</div>
+      <h2 class="lead">Como começar: do protótipo ao piloto</h2>
+
+      <div class="timeline">
+        <div class="step">
+          <div class="dot">1</div>
+          <div class="desc"><strong>Protótipo / Dados</strong><div style="font-size:.95rem;color:#555;margin-top:6px">Coleta e pré-processamento, primeiro modelo para validação.</div></div>
+        </div>
+
+        <div class="step">
+          <div class="dot">2</div>
+          <div class="desc"><strong>MVP</strong><div style="font-size:.95rem;color:#555;margin-top:6px">Classificação básica de mamografias e painel para médicos.</div></div>
+        </div>
+
+        <div class="step">
+          <div class="dot">3</div>
+          <div class="desc"><strong>Piloto hospitalar</strong><div style="font-size:.95rem;color:#555;margin-top:6px">Validação clínica e integração com sistemas hospitalares.</div></div>
+        </div>
+
+        <div class="step">
+          <div class="dot">4</div>
+          <div class="desc"><strong>Produção</strong><div style="font-size:.95rem;color:#555;margin-top:6px">Escala, certificações e implantação.</div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:14px;align-items:center;flex-wrap:wrap">
+        <div style="background:#fff;padding:12px;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,0.04)">
+          <strong>Estimativa MVP</strong>
+          <div style="font-size:.95rem;color:#555">US$ 10.000 - 50.000</div>
+        </div>
+        <div style="background:#fff;padding:12px;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,0.04)">
+          <strong>Produção ano 1</strong>
+          <div style="font-size:.95rem;color:#555">US$ 100.000 - 500.000</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team & Contact -->
+    <section id="equipe" class="container animate">
+      <div class="section-title">Equipe & Agradecimentos</div>
+      <h2 class="lead">Um projeto idealizado no Instituto PROA</h2>
+
+      <div class="team">
+        <div class="member">
+          <img src="Logo-Proa.jpeg" alt="Instituto PROA">
+          <div>
+            <strong>Equipe 3 — Dev Mobile</strong>
+            <div style="font-size:.9rem;color:#555">Alunos do Instituto PROA — projeto final</div>
+          </div>
+        </div>
+
+        <div class="member">
+          <img src="logo_alicia.jpg" alt="Alicia (mascot)">
+          <div>
+            <strong>Alicia (IA)</strong>
+            <div style="font-size:.9rem;color:#555">Assistente virtual do OncoGuard</div>
+          </div>
+        </div>
+
+        <div class="member">
+          <img src="Logo-OncoGuard.png" alt="Logo">
+          <div>
+            <strong>Design & Branding</strong>
+            <div style="font-size:.9rem;color:#555">Identidade visual e apresentação</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="contato" style="margin-top:14px">
+        <div class="section-title">Contato</div>
+        <div class="contact">
+          <div class="box">
+            <strong>Quer conversar?</strong>
+            <p style="margin-top:8px;color:#444">Envie um e-mail para <a href="mailto:contato@oncoguard.org">contato@oncoguard.org</a> ou agende uma demonstração.</p>
+          </div>
+          <div class="box">
+            <strong>Privacidade</strong>
+            <p style="margin-top:8px;color:#444">Dados anonimizados e conformidade com LGPD desde o início.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer style="width:100%; background:#A60E4A; color:#fff; padding:20px 0;">
+  <div class="foot-inner" style="max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:0 20px;">
+    
+    <!-- Logo e Descrição -->
+    <div style="margin-bottom:10px;">
+      <strong style="font-family:var(--ff-head); font-size:1rem; color:#fff;">OncoGuard</strong>
+      <div style="color:rgba(255,255,255,0.85); margin-top:6px; font-size:.9rem;">
+        Inteligência que protege vidas — Projeto Instituto PROA
+      </div>
+    </div>
+
+    <!-- Créditos -->
+    <div class="credits" style="font-size:.85rem; color:rgba(255,255,255,0.9); margin-bottom:10px;">
+      &copy; 2025 OncoGuard · Desenvolvido pela Equipe 3 · <span style="opacity:.9">Obrigado!</span>
+    </div>
+
+  </div>
+</footer>
+
+
+  <!-- Scripts: smooth scroll + animations (with fallback) -->
+  <script>
+    (function(){
+      // Smooth scroll (consider header height)
+      const links = document.querySelectorAll('a[href^="#"]');
+      const headerH = () => parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || document.querySelector('.main-header').offsetHeight;
+
+      links.forEach(a => a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if(!href || href === '#') return;
+        const target = document.querySelector(href);
+        if(!target) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.pageYOffset - headerH() - 8;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }));
+
+      // IntersectionObserver to reveal elements, with fallback to ensure visibility
+      const animated = document.querySelectorAll('.animate');
+      const revealIfInViewport = el => {
+        const r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight && r.bottom > 0) el.classList.add('visible');
+      };
+
+      // initial fallback
+      animated.forEach(el => revealIfInViewport(el));
+
+      if('IntersectionObserver' in window){
+        const obs = new IntersectionObserver((entries, o) => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting){
+              entry.target.classList.add('visible');
+              o.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        animated.forEach(el => {
+          if(!el.classList.contains('visible')) obs.observe(el);
+        });
+      } else {
+        // older browsers: reveal all
+        animated.forEach(el => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
